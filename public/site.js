@@ -39,7 +39,9 @@
   if(LIVE){!function(f){if(f.fbq)return;var n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[]}(window);fbq('init','3078561329005345');fbq('track','PageView');
     /* 28.11: האירועים נרשמים בתור מיד. הסקריפט הכבד עצמו נטען בנגיעה/גלילה ראשונה, או 4 שניות אחרי הטעינה */
     var pxd=0,pxe=['pointerdown','touchstart','keydown','scroll','wheel'];
-    function pxl(){var s=document.createElement('script');s.async=!0;s.src='https://connect.facebook.net/en_US/fbevents.js';document.head.appendChild(s)}
+    /* 28.11: Microsoft Clarity (מפות חום והקלטות גלישה). נטען יחד עם הפיקסל: בנגיעה/גלילה ראשונה או 4 שניות אחרי הטעינה */
+    window.clarity=window.clarity||function(){(window.clarity.q=window.clarity.q||[]).push(arguments)};
+    function pxl(){[ 'https://connect.facebook.net/en_US/fbevents.js','https://www.clarity.ms/tag/zkulsh3o7j' ].forEach(function(u){var s=document.createElement('script');s.async=!0;s.src=u;document.head.appendChild(s)})}
     function pxgo(){if(pxd)return;pxd=1;pxe.forEach(function(n){removeEventListener(n,pxgo)});if(window.requestIdleCallback)requestIdleCallback(pxl,{timeout:1500});else setTimeout(pxl,0)}
     pxe.forEach(function(n){addEventListener(n,pxgo,{passive:true})});
     addEventListener('pagehide',pxgo);

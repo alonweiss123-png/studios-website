@@ -40,6 +40,17 @@
     </script>
     
     <!-- End Facebook Pixel Code -->
+    <!-- 28.11: Microsoft Clarity. רק בכתובת האמיתית, נטען בנגיעה ראשונה או 4 שניות אחרי הטעינה. שדות טופס ממוסכים כברירת מחדל -->
+    <script>
+      (function(){
+        if(!/^(www\.)?studios\.ninja$/.test(location.hostname))return;
+        window.clarity=window.clarity||function(){(window.clarity.q=window.clarity.q||[]).push(arguments)};
+        var d=0,ev=['pointerdown','touchstart','keydown','scroll','wheel'];
+        function go(){if(d)return;d=1;ev.forEach(function(n){removeEventListener(n,go)});var s=document.createElement('script');s.async=!0;s.src='https://www.clarity.ms/tag/zkulsh3o7j';document.head.appendChild(s)}
+        ev.forEach(function(n){addEventListener(n,go,{passive:true})});
+        if(document.readyState==='complete')setTimeout(go,4000);else addEventListener('load',function(){setTimeout(go,4000)});
+      })();
+    </script>
     <meta property="fb:app_id" content="1632523821147758" />
     <link rel="preload" href="/fonts/notosanshebrew-hebrew.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/notosanshebrew-latin.woff2" as="font" type="font/woff2" crossorigin>
