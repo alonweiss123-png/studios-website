@@ -476,6 +476,8 @@ html{-webkit-tap-highlight-color:transparent}
 @keyframes bcf{0%,28%{opacity:1}42%,100%{opacity:0}}
 @keyframes mcf{0%,70%{opacity:1}90%,100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.bcue,.mcue{display:none!important}}
+.wmore{margin-top:clamp(22px,3vw,36px)}
+.work .wmore .svl{color:var(--cream)}
 </style>
 </head>
 <body>
@@ -596,6 +598,7 @@ html{-webkit-tap-highlight-color:transparent}
     </a>
   </div>
   <div class="wrail mono"><div class="wb"><b id="wbar"></b></div></div>
+  <p class="wmore"><a class="svl" href="/results.html">המספרים בספר העבודות</a></p>
 </section>
 
 <section class="sec" id="services">
@@ -1137,18 +1140,27 @@ function carousel(box,opt){
     if(!name)return fail('חסר שם.',form.elements.name);
     var digits=phone.replace(/[^\d+]/g,'');
     if(!/^(\+?972|0)\d{8,9}$/.test(digits))return fail('מספר הטלפון לא נראה תקין. צריך מספר ישראלי, למשל 050-1234567.',form.elements.phone);
-    var btn=form.querySelector('button');btn.disabled=true;btn.textContent='שולח';sent=true;track('form_submit');
+    var btn=form.querySelector('button'),btnTxt=btn.innerHTML;btn.disabled=true;btn.textContent='שולח';sent=true;
     if(!live()){(window.__SH_NAV||function(u){location.href=u})('/thank-you.html');return} /* כתובת תצוגה: שום דבר לא נשלח, רק ממשיכים לעמוד התודה */
     var utm=leadTags(),fbc=cookie('_fbc'),fbp=cookie('_fbp');
     if(!fbc){var id=new URLSearchParams(location.search).get('fbclid');if(id)fbc='fb.1.'+Date.now()+'.'+id}
     var consent=document.getElementById('waConsentNotice').textContent.replace(/\s+/g,' ').trim();
-    fetch(HUB+'leads/webhook?secret='+SECRET,{method:'POST',headers:{'content-type':'application/json'},keepalive:true,body:JSON.stringify({
+    /* 28.11: עמוד התודה מוצג רק אחרי שהליד התקבל (ב-CRM או בגיבוי). כישלון מוצג לגולש במקום להיבלע */
+    var settled=false;
+    function leadDone(){if(settled)return;settled=true;track('form_submit');(window.__SH_NAV||function(u){location.href=u})('/thank-you.html')}
+    function leadFail(m){if(settled)return;settled=true;sent=false;btn.disabled=false;btn.innerHTML=btnTxt;fail(m)}
+    var hubP=fetch(HUB+'leads/webhook?secret='+SECRET,{method:'POST',headers:{'content-type':'application/json'},keepalive:true,body:JSON.stringify({
       full_name:name,phone:phone,initial_message:msg||undefined,source:leadSource(utm,fbc),campaign_name:utm.utm_campaign||undefined,created_via:'landing_page',
       wa_consent:true,wa_consent_text:consent,utm_source:utm.utm_source||utm.ref||undefined,utm_medium:utm.utm_medium||undefined,utm_campaign:utm.utm_campaign||undefined,
-      utm_content:utm.utm_content||undefined,utm_term:utm.utm_term||undefined,fbc:fbc||undefined,fbp:fbp||undefined})}).catch(function(){});
-    fetch('https://formspree.io/f/mqegqozk',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},keepalive:true,body:JSON.stringify({
-      name:name,phone:phone,email:'',message:msg,source:'landing_page',_subject:'ליד חדש מהאתר (גיבוי): '+name})}).catch(function(){});
-    (window.__SH_NAV||function(u){location.href=u})('/thank-you.html');
+      utm_content:utm.utm_content||undefined,utm_term:utm.utm_term||undefined,fbc:fbc||undefined,fbp:fbp||undefined})}).then(function(r){return r.status},function(){return 0});
+    var bkP=fetch('https://formspree.io/f/mqegqozk',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},keepalive:true,body:JSON.stringify({
+      name:name,phone:phone,email:'',message:msg,source:'landing_page',_subject:'ליד חדש מהאתר (גיבוי): '+name})}).then(function(r){return r.ok},function(){return false});
+    hubP.then(function(st){
+      if(st>=200&&st<300)return leadDone();
+      if(st===422)return leadFail('מספר הטלפון לא התקבל. כדאי לבדוק אותו ולנסות שוב.');
+      bkP.then(function(ok){if(ok)leadDone();else leadFail('השליחה נכשלה. אפשר לנסות שוב, או לכתוב לנו בוואטסאפ.')});
+    });
+    setTimeout(leadDone,8000); /* רשת איטית: הבקשות ממשיכות ברקע (keepalive), לא משאירים את הגולש תקוע */
   });
   /* כל כפתור "לקבוע שיחה" מביא לשדה השם */
   [].forEach.call(document.querySelectorAll('a[href="#end"]'),function(a){a.addEventListener('click',function(){setTimeout(function(){document.getElementById('slot').classList.add('print');try{form.elements.name.focus({preventScroll:true})}catch(e){}},700)})});
