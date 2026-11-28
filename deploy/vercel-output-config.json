@@ -105,6 +105,13 @@
       "status": 301
     },
     {
+      "src": "^/results(?:\\.html)?$",
+      "headers": {
+        "Location": "/#work"
+      },
+      "status": 301
+    },
+    {
       "src": "^/work$",
       "headers": {
         "Location": "/#work"
@@ -206,11 +213,6 @@
     {
       "src": "^/shopify$",
       "dest": "/shopify.html",
-      "check": true
-    },
-    {
-      "src": "^/results$",
-      "dest": "/results.html",
       "check": true
     },
     {
