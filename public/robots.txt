@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /thank-you.html
+Disallow: /questionnaire-v2
+Disallow: /questionnaire-v2.html
+Disallow: /checklist/
+
+Sitemap: https://studios.ninja/sitemap.xml

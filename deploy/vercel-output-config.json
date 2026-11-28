@@ -1,0 +1,236 @@
+{
+  "version": 3,
+  "routes": [
+    {
+      "src": "^/$",
+      "headers": {
+        "Location": "https://studios.ninja/"
+      },
+      "status": 301,
+      "has": [
+        {
+          "type": "host",
+          "value": "www.studios.ninja"
+        }
+      ]
+    },
+    {
+      "src": "^(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))?$",
+      "headers": {
+        "Location": "https://studios.ninja/$1"
+      },
+      "status": 301,
+      "has": [
+        {
+          "type": "host",
+          "value": "www.studios.ninja"
+        }
+      ]
+    },
+    {
+      "src": "^/index\\.html$",
+      "headers": {
+        "Location": "/"
+      },
+      "status": 301
+    },
+    {
+      "src": "^/questionnaire$",
+      "headers": {
+        "Location": "/questionnaire-v2"
+      },
+      "status": 301
+    },
+    {
+      "src": "^/questionnaire\\.html$",
+      "headers": {
+        "Location": "/questionnaire-v2"
+      },
+      "status": 301
+    },
+    {
+      "src": "^/about$",
+      "headers": {
+        "Location": "/#studio"
+      },
+      "status": 301
+    },
+    {
+      "src": "^/about\\.html$",
+      "headers": {
+        "Location": "/#studio"
+      },
+      "status": 301
+    },
+    {
+      "src": "^/services$",
+      "headers": {
+        "Location": "/#services"
+      },
+      "status": 301
+    },
+    {
+      "src": "^/services\\.html$",
+      "headers": {
+        "Location": "/#services"
+      },
+      "status": 301
+    },
+    {
+      "src": "^/pricing$",
+      "headers": {
+        "Location": "/blog/mechir-chanut-shopify.html"
+      },
+      "status": 301
+    },
+    {
+      "src": "^/pricing\\.html$",
+      "headers": {
+        "Location": "/blog/mechir-chanut-shopify.html"
+      },
+      "status": 301
+    },
+    {
+      "src": "^/ecommerce$",
+      "headers": {
+        "Location": "/shopify.html"
+      },
+      "status": 301
+    },
+    {
+      "src": "^/ecommerce\\.html$",
+      "headers": {
+        "Location": "/shopify.html"
+      },
+      "status": 301
+    },
+    {
+      "src": "^/work$",
+      "headers": {
+        "Location": "/#work"
+      },
+      "status": 301
+    },
+    {
+      "src": "^/work/$",
+      "headers": {
+        "Location": "/#work"
+      },
+      "status": 301
+    },
+    {
+      "src": "^/work(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))?$",
+      "headers": {
+        "Location": "/#work"
+      },
+      "status": 301
+    },
+    {
+      "src": "^(?:/(.*))$",
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "SAMEORIGIN",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "Permissions-Policy": "geolocation=(), microphone=(), camera=()"
+      },
+      "continue": true
+    },
+    {
+      "src": "^(?:/(thank-you|questionnaire-v2|checklist/.*))(.html)?$",
+      "headers": {
+        "X-Robots-Tag": "noindex, nofollow"
+      },
+      "continue": true
+    },
+    {
+      "src": "^/fonts(?:/(.*))$",
+      "headers": {
+        "Cache-Control": "public, max-age=31536000, immutable"
+      },
+      "continue": true
+    },
+    {
+      "src": "^/vendor(?:/(.*))$",
+      "headers": {
+        "Cache-Control": "public, max-age=31536000, immutable"
+      },
+      "continue": true
+    },
+    {
+      "src": "^/img(?:/(.*))$",
+      "headers": {
+        "Cache-Control": "public, max-age=2592000"
+      },
+      "continue": true
+    },
+    {
+      "src": "^/site\\.js$",
+      "headers": {
+        "Cache-Control": "public, max-age=3600"
+      },
+      "continue": true
+    },
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "^/privacy$",
+      "dest": "/privacy.html",
+      "check": true
+    },
+    {
+      "src": "^/accessibility$",
+      "dest": "/accessibility.html",
+      "check": true
+    },
+    {
+      "src": "^/thank-you$",
+      "dest": "/thank-you.html",
+      "check": true
+    },
+    {
+      "src": "^/questionnaire-v2$",
+      "dest": "/questionnaire-v2.html",
+      "check": true
+    },
+    {
+      "src": "^/cro$",
+      "dest": "/cro.html",
+      "check": true
+    },
+    {
+      "src": "^/migration$",
+      "dest": "/migration.html",
+      "check": true
+    },
+    {
+      "src": "^/shopify$",
+      "dest": "/shopify.html",
+      "check": true
+    },
+    {
+      "src": "^/results$",
+      "dest": "/results.html",
+      "check": true
+    },
+    {
+      "src": "^/blog(?:/((?!index)[a-z0-9-]+))$",
+      "dest": "/blog/$1.html",
+      "check": true
+    },
+    {
+      "src": "^/checklist(?:/([a-z0-9-]+))$",
+      "dest": "/checklist/$1.html",
+      "check": true
+    },
+    {
+      "handle": "error"
+    },
+    {
+      "status": 404,
+      "src": "^(?!/api).*$",
+      "dest": "/404.html"
+    }
+  ],
+  "crons": []
+}
